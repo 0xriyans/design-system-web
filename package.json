@@ -1,0 +1,35 @@
+{
+  "name": "design-system-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive Backend System Design & Chaos Lab — 20 runnable Java 21, Spring Boot, Redis, PostgreSQL & Kafka labs with live simulators, trace waterfalls, and real source code.",
+  "author": "Riyan Sugiarto <ryansgrt23@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "sync:systems": "node scripts/sync-systems.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.9",
+    "@astrojs/sitemap": "3.7.6",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.13",
+    "lucide-react": "1.80.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "shiki": "4.6.0",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.2",
+    "@types/react-dom": "19.3.0"
+  }
+}

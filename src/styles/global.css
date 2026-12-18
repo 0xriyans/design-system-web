@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Calibre';
+  src: url('/fonts/Calibre-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Calibre';
+  src: url('/fonts/Calibre-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Calibre';
+  src: url('/fonts/Calibre-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-bg: #080808;
+  --color-surface: #121212;
+  --color-text: #ffffff;
+  --color-secondary: #8e8e93;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --font-sans: 'Calibre', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Precision Blueprint / Systems Lab Semantic Tokens */
+  --sys-bg: #080808;
+  --sys-surface: #101012;
+  --sys-surface-elevated: #16161a;
+  --sys-border: rgba(255, 255, 255, 0.09);
+  --sys-border-strong: rgba(255, 255, 255, 0.18);
+  --sys-glass: rgba(8, 8, 10, 0.97);
+  --sys-ink: #ffffff;
+  --sys-ink-muted: #a1a1aa;
+  --sys-ink-subtle: #71717a;
+  --sys-ok: #34d399;
+  --sys-ok-dim: rgba(52, 211, 153, 0.12);
+  --sys-ok-border: rgba(52, 211, 153, 0.32);
+  --sys-warn: #fbbf24;
+  --sys-warn-dim: rgba(251, 191, 36, 0.12);
+  --sys-warn-border: rgba(251, 191, 36, 0.32);
+  --sys-danger: #f87171;
+  --sys-danger-dim: rgba(248, 113, 113, 0.12);
+  --sys-danger-border: rgba(248, 113, 113, 0.34);
+  --sys-info: #38bdf8;
+  --sys-info-dim: rgba(56, 189, 248, 0.12);
+  --sys-info-border: rgba(56, 189, 248, 0.32);
+  --sys-grid-dot: rgba(255, 255, 255, 0.075);
+}
+
+.sys-dot-grid {
+  background-image: radial-gradient(var(--sys-grid-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.sys-sticky-header {
+  background-color: var(--sys-glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--sys-border);
+}
+
+.sys-badge-ok {
+  color: var(--sys-ok);
+  background-color: var(--sys-ok-dim);
+  border: 1px solid var(--sys-ok-border);
+}
+
+.sys-badge-warn {
+  color: var(--sys-warn);
+  background-color: var(--sys-warn-dim);
+  border: 1px solid var(--sys-warn-border);
+}
+
+.sys-badge-danger {
+  color: var(--sys-danger);
+  background-color: var(--sys-danger-dim);
+  border: 1px solid var(--sys-danger-border);
+}
+
+.sys-badge-info {
+  color: var(--sys-info);
+  background-color: var(--sys-info-dim);
+  border: 1px solid var(--sys-info-border);
+}
+
+.sys-badge-neutral {
+  color: var(--sys-ink);
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--sys-border-strong);
+}
+
+.sys-shiki pre {
+  margin: 0 !important;
+  padding: 1rem 1.25rem !important;
+  background-color: var(--sys-bg) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 12.5px !important;
+  line-height: 1.65 !important;
+  overflow-x: auto !important;
+}
+
+@layer base {
+  html {
+    background-color: var(--sys-bg);
+    color: var(--sys-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  body {
+    background-color: var(--sys-bg);
+    color: var(--sys-ink);
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--sys-ink);
+    color: var(--sys-bg);
+  }
+}

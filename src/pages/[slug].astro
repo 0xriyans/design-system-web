@@ -1,0 +1,142 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SystemsCommandPalette } from '../components/systems/SystemsCommandPalette';
+import { SystemsTopBar } from '../components/systems/SystemsTopBar';
+import { LabWorkbench } from '../components/systems/LabWorkbench';
+import FooterSection from '../components/FooterSection.astro';
+import {
+  getAdjacentLabs,
+  getAllLabs,
+  getSystemsDataset,
+  highlightSourceFiles,
+} from '../lib/systems';
+import { PILLAR_META, type SystemLab } from '../lib/systems-types';
+
+export async function getStaticPaths() {
+  const labs = getAllLabs();
+  return labs.map((lab) => ({
+    params: { slug: lab.slug },
+    props: { lab },
+  }));
+}
+
+interface Props {
+  lab: SystemLab;
+}
+
+const { lab } = Astro.props;
+const dataset = getSystemsDataset();
+const { prev, next } = getAdjacentLabs(lab.slug);
+const highlightedFiles = await highlightSourceFiles(lab.sourceFiles);
+const pillar = PILLAR_META[lab.pillar];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: `${lab.num}: ${lab.title}`,
+  description: lab.why || lab.concept,
+  author: {
+    '@type': 'Person',
+    name: 'Riyan Sugiarto',
+    url: 'https://riyans.tech',
+  },
+  url: `https://design-system.riyans.tech/${lab.slug}`,
+};
+---
+
+<Layout
+  title={`${lab.num} ${lab.shortTitle} — Backend Systems Lab · Riyan Sugiarto`}
+  description={(lab.why || lab.concept).slice(0, 155)}
+  canonicalPath={`/${lab.slug}`}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <SystemsTopBar
+    client:load
+    currentSlug={lab.slug}
+    currentNum={lab.num}
+    currentTitle={lab.shortTitle}
+    prevLab={prev ? { slug: prev.slug, num: prev.num, shortTitle: prev.shortTitle } : null}
+    nextLab={next ? { slug: next.slug, num: next.num, shortTitle: next.shortTitle } : null}
+  />
+  <SystemsCommandPalette client:load glossary={dataset.glossary} />
+
+  <main
+    id="main-content"
+    class="mx-auto flex w-full max-w-[1380px] flex-col gap-6 px-4 pt-6 pb-20 sm:px-6 sm:pt-8 lg:px-8"
+  >
+    {/* Lab Header */}
+    <header class="space-y-3 border-b border-[var(--sys-border)] pb-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class={`rounded-md px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase ${pillar.tokenClass}`}>
+          LAB {lab.num} / 20 · {pillar.label}
+        </span>
+        {lab.hasChaosSim && (
+          <span class="sys-badge-ok rounded-md px-2 py-0.5 font-mono text-[10px] font-bold uppercase">
+            Interactive Chaos Sim
+          </span>
+        )}
+      </div>
+
+      <h1 class="text-2xl font-semibold tracking-tight text-[var(--sys-ink)] sm:text-3xl lg:text-4xl">
+        {lab.title}
+      </h1>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        {lab.stack.map((tech) => (
+          <span
+            class="rounded-md border border-[var(--sys-border)] bg-[var(--sys-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--sys-ink-muted)]"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+    </header>
+
+    {/* 3-Mode Interactive Engineering Workbench */}
+    <LabWorkbench
+      client:load
+      lab={lab}
+      highlightedFiles={highlightedFiles}
+      glossary={dataset.glossary}
+    />
+
+    {/* Bottom Prev / Next Lab Navigation */}
+    <nav
+      aria-label="Adjacent architecture labs"
+      class="grid grid-cols-1 gap-3 border-t border-[var(--sys-border)] pt-6 sm:grid-cols-2"
+    >
+      {prev ? (
+        <a
+          href={`/${prev.slug}`}
+          class="group rounded-2xl border border-[var(--sys-border)] bg-[var(--sys-surface)] p-4 transition-colors hover:border-[var(--sys-border-strong)]"
+        >
+          <div class="font-mono text-[10px] uppercase text-[var(--sys-ink-subtle)]">
+            ← Previous Lab
+          </div>
+          <div class="mt-1 text-sm font-semibold text-[var(--sys-ink)]">
+            {prev.num} · {prev.shortTitle}
+          </div>
+        </a>
+      ) : (
+        <div />
+      )}
+
+      {next && (
+        <a
+          href={`/${next.slug}`}
+          class="group rounded-2xl border border-[var(--sys-border)] bg-[var(--sys-surface)] p-4 text-right transition-colors hover:border-[var(--sys-border-strong)]"
+        >
+          <div class="font-mono text-[10px] uppercase text-[var(--sys-ink-subtle)]">
+            Next Lab →
+          </div>
+          <div class="mt-1 text-sm font-semibold text-[var(--sys-ink)]">
+            {next.num} · {next.shortTitle}
+          </div>
+        </a>
+      )}
+    </nav>
+  </main>
+
+  <FooterSection />
+</Layout>

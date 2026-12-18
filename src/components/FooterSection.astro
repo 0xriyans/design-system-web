@@ -1,0 +1,52 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-[var(--sys-border)] bg-[var(--sys-bg)] py-10 text-[var(--sys-ink-muted)]">
+  <div class="mx-auto flex max-w-[1380px] flex-col gap-6 px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div class="space-y-1.5">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[var(--sys-border)] bg-[var(--sys-surface)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--sys-ink-muted)]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--sys-ok)]" aria-hidden="true"></span>
+          <span>design-system.riyans.tech · 20 Runnable Labs</span>
+        </div>
+        <p class="text-base font-semibold text-[var(--sys-ink)]">Riyan Sugiarto</p>
+        <p class="text-xs text-[var(--sys-ink-muted)]">
+          Full-Stack &amp; Backend Systems Engineer — Java 21, Spring Boot, Kafka, PostgreSQL &amp; Redis.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="https://riyans.tech"
+          class="rounded-full border border-[var(--sys-border)] bg-[var(--sys-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--sys-ink-muted)] transition-colors hover:border-[var(--sys-border-strong)] hover:text-[var(--sys-ink)]"
+        >
+          ← riyans.tech
+        </a>
+        <a
+          href="https://github.com/0xriyans/design-system"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full border border-[var(--sys-border)] bg-[var(--sys-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--sys-ink-muted)] transition-colors hover:border-[var(--sys-border-strong)] hover:text-[var(--sys-ink)]"
+        >
+          GitHub Labs ↗
+        </a>
+        <a
+          href="https://www.linkedin.com/in/riyan-sugiarto/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full bg-[var(--sys-ink)] px-3.5 py-1.5 text-xs font-bold text-[var(--sys-bg)] transition-opacity hover:opacity-90"
+        >
+          LinkedIn ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-between gap-2 border-t border-[var(--sys-border)] pt-5 text-xs text-[var(--sys-ink-subtle)] sm:flex-row sm:items-center">
+      <p>&copy; {year} Riyan Sugiarto · Interactive Backend Architecture Workbench</p>
+      <a href="#main-content" class="font-medium text-[var(--sys-ink-muted)] hover:text-[var(--sys-ink)]">
+        Back to top &uarr;
+      </a>
+    </div>
+  </div>
+</footer>

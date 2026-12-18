@@ -1,0 +1,113 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SystemsCommandPalette } from '../components/systems/SystemsCommandPalette';
+import { SystemsTopBar } from '../components/systems/SystemsTopBar';
+import { UnicornArchitectureMap } from '../components/systems/UnicornArchitectureMap';
+import { SystemsCatalog } from '../components/systems/SystemsCatalog';
+import FooterSection from '../components/FooterSection.astro';
+import { getSystemsDataset } from '../lib/systems';
+
+const dataset = getSystemsDataset();
+const totalSourceFiles = dataset.labs.reduce((sum, l) => sum + l.sourceFiles.length, 0);
+const prodProofCount = dataset.labs.filter((l) => Boolean(l.productionProof)).length;
+---
+
+<Layout
+  title="Backend Systems & Chaos Lab — Riyan Sugiarto"
+  description="Interactive Backend System Design Workbench: 20 runnable Java 21, Spring Boot, Redis, PostgreSQL, and Kafka labs with live chaos simulators, trace waterfalls, and real production proofs."
+  canonicalPath="/"
+>
+  <SystemsTopBar client:load />
+  <SystemsCommandPalette client:load glossary={dataset.glossary} />
+
+  <main
+    id="main-content"
+    class="mx-auto flex w-full max-w-[1380px] flex-col gap-8 px-4 pt-6 pb-20 sm:px-6 sm:pt-8 lg:px-8"
+  >
+    {/* Hero + Compact 2x2 Telemetry Strip */}
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+      <div class="space-y-3 lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-full border border-[var(--sys-border-strong)] bg-[var(--sys-surface)] px-3 py-1 font-mono text-[11px] text-[var(--sys-ink-muted)]">
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--sys-ok)]" />
+          <span>BACKEND ARCHITECTURE WORKBENCH · LIVE CHAOS SIMULATORS</span>
+        </div>
+
+        <h1 class="text-3xl font-semibold tracking-tight text-[var(--sys-ink)] sm:text-4xl lg:text-5xl">
+          Break distributed systems.<br class="hidden sm:inline" /> Then engineer them to survive.
+        </h1>
+
+        <p class="max-w-2xl text-sm leading-relaxed text-[var(--sys-ink-muted)] sm:text-base">
+          An interactive flight simulator built on top of my{' '}
+          <a
+            href={dataset.sourceRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[var(--sys-ink)] underline decoration-[var(--sys-border-strong)] underline-offset-4 hover:decoration-[var(--sys-ink)]"
+          >
+            20 runnable backend labs
+          </a>
+          . Trigger double-charges, race conditions, DDoS bursts, and cascading timeouts — inspect live Redis/PostgreSQL state, trace spans, and real Java/Spring Boot source code.
+        </p>
+      </div>
+
+      {/* Compact 2x2 KPI Bento */}
+      <div class="grid grid-cols-2 gap-2.5 lg:col-span-5">
+        <div class="rounded-xl border border-[var(--sys-border)] bg-[var(--sys-surface)] p-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--sys-ink-subtle)]">
+            Runnable Labs
+          </div>
+          <div class="mt-1 font-mono text-2xl font-bold text-[var(--sys-ink)] tabular-nums">
+            {dataset.totalLabs}
+          </div>
+          <div class="mt-0.5 text-[11px] text-[var(--sys-ink-muted)]">
+            Java 21 · Spring · Node · k6
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--sys-border)] bg-[var(--sys-surface)] p-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--sys-ink-subtle)]">
+            Live Chaos Sims
+          </div>
+          <div class="mt-1 font-mono text-2xl font-bold text-[var(--sys-ok)] tabular-nums">
+            {dataset.chaosSimCount}
+          </div>
+          <div class="mt-0.5 text-[11px] text-[var(--sys-ink-muted)]">
+            Live state + trace waterfall
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--sys-border)] bg-[var(--sys-surface)] p-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--sys-ink-subtle)]">
+            Code Artifacts
+          </div>
+          <div class="mt-1 font-mono text-2xl font-bold text-[var(--sys-info)] tabular-nums">
+            {totalSourceFiles}
+          </div>
+          <div class="mt-0.5 text-[11px] text-[var(--sys-ink-muted)]">
+            Shiki highlighted in-browser
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-[var(--sys-border)] bg-[var(--sys-surface)] p-3.5">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--sys-ink-subtle)]">
+            Production Proofs
+          </div>
+          <div class="mt-1 font-mono text-2xl font-bold text-[var(--sys-warn)] tabular-nums">
+            {prodProofCount}
+          </div>
+          <div class="mt-0.5 text-[11px] text-[var(--sys-ink-muted)]">
+            Askrindo · Prudential · XL
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Interactive Unicorn Architecture Blueprint */}
+    <UnicornArchitectureMap client:load labs={dataset.labs} />
+
+    {/* Filterable 20-Lab Directory + Auto-Synced Glossary */}
+    <SystemsCatalog client:visible labs={dataset.labs} glossary={dataset.glossary} />
+  </main>
+
+  <FooterSection />
+</Layout>

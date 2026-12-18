@@ -1,0 +1,498 @@
+[
+  {
+    "num": "01",
+    "slug": "race-condition",
+    "shortTitle": "Race Condition & Locking",
+    "title": "Race Condition & Database Locking",
+    "pillar": "concurrency",
+    "hasChaosSim": true,
+    "stack": [
+      "Java 21",
+      "Spring Boot 3",
+      "PostgreSQL 15",
+      "JPA Pessimistic Lock (SELECT ... FOR UPDATE)"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "database"
+    ],
+    "aliases": [
+      "01_Race Condition & Database Locking"
+    ],
+    "productionCompany": "PT Asuransi Kredit Indonesia (Askrindo)",
+    "productionImpact": "Zero double-booking & payment race conditions across 6 general insurance lines"
+  },
+  {
+    "num": "02",
+    "slug": "virtual-waiting-room",
+    "shortTitle": "Virtual Waiting Room",
+    "title": "Virtual Waiting Room (Edge Queueing)",
+    "pillar": "resilience",
+    "hasChaosSim": false,
+    "stack": [
+      "Node.js Express (Edge Gateway :3000)",
+      "Redis 7 (Sorted Sets)",
+      "Spring Boot 3 (:8080)",
+      "PostgreSQL 15"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "redis",
+      "database"
+    ],
+    "aliases": [
+      "02_Virtual Waiting Room (Edge Queueing)"
+    ],
+    "productionCompany": null,
+    "productionImpact": null
+  },
+  {
+    "num": "03",
+    "slug": "saga-pattern",
+    "shortTitle": "Saga Pattern",
+    "title": "Saga Pattern (Microservices Distributed Transactions)",
+    "pillar": "distributed",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "Order Service (:8080)",
+      "Payment Service (:8082)",
+      "Inventory Service (:8081)"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "database",
+      "microservices"
+    ],
+    "aliases": [
+      "03-saga-pattern",
+      "03_Saga Pattern (Distributed Transactions)"
+    ],
+    "productionCompany": null,
+    "productionImpact": null
+  },
+  {
+    "num": "04",
+    "slug": "idempotency",
+    "shortTitle": "Idempotency Keys",
+    "title": "Idempotency Key (Double-Charge Protection)",
+    "pillar": "concurrency",
+    "hasChaosSim": true,
+    "stack": [
+      "Spring Boot 3",
+      "Redis 7 (SETNX)",
+      "PostgreSQL 15",
+      "JPA"
+    ],
+    "tags": [
+      "microservices"
+    ],
+    "aliases": [
+      "Idempotency"
+    ],
+    "productionCompany": "PT Asuransi Kredit Indonesia (Askrindo)",
+    "productionImpact": "Idempotent HTTP 200 reconciliation with zero duplicate ledger debits"
+  },
+  {
+    "num": "05",
+    "slug": "cqrs-pattern",
+    "shortTitle": "CQRS Pattern",
+    "title": "CQRS (Command Query Responsibility Segregation)",
+    "pillar": "distributed",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "PostgreSQL 15 (Write Store)",
+      "Redis 7 (In-Memory Read Store)",
+      "JPA"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "redis",
+      "database",
+      "message-broker"
+    ],
+    "aliases": [
+      "05_CQRS Pattern (Command Query Responsibility Segregation)"
+    ],
+    "productionCompany": null,
+    "productionImpact": null
+  },
+  {
+    "num": "06",
+    "slug": "async-worker",
+    "shortTitle": "Async Workers & RabbitMQ",
+    "title": "Async Workers & Message Brokers (RabbitMQ)",
+    "pillar": "distributed",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "RabbitMQ 3 Management (:5672",
+      "UI :15672)",
+      "Spring AMQP (@RabbitListener)"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "message-broker"
+    ],
+    "aliases": [
+      "06_Async Workers & Message Brokers (RabbitMQ)"
+    ],
+    "productionCompany": "Prudential Indonesia",
+    "productionImpact": "2 business days -> real-time execution with zero-loss Kafka manual offset commit"
+  },
+  {
+    "num": "07",
+    "slug": "rate-limiter",
+    "shortTitle": "Rate Limiter (Token Bucket)",
+    "title": "Rate Limiter",
+    "pillar": "resilience",
+    "hasChaosSim": true,
+    "stack": [
+      "Spring Boot 3",
+      "Bucket4j Token Bucket",
+      "Spring HandlerInterceptor",
+      "Redis 7"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "redis",
+      "database",
+      "microservices"
+    ],
+    "aliases": [
+      "07-rate-limiter",
+      "07_Rate Limiter (Token Bucket)"
+    ],
+    "productionCompany": "PT XL Axiata",
+    "productionImpact": "Protected core subscriber APIs under burst loads profiled with k6"
+  },
+  {
+    "num": "08",
+    "slug": "caching-strategies",
+    "shortTitle": "Caching & Stampede Guard",
+    "title": "Caching Strategies (Redis)",
+    "pillar": "resilience",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "PostgreSQL 15",
+      "Redis 7",
+      "Distributed Cache-Aside with Lock"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "redis",
+      "database"
+    ],
+    "aliases": [
+      "08_Caching Strategies & Stampede Protection"
+    ],
+    "productionCompany": "PT XL Axiata",
+    "productionImpact": "Prevented hot-key DB exhaustion during peak quota check bursts"
+  },
+  {
+    "num": "09",
+    "slug": "database-sharding",
+    "shortTitle": "Database Sharding",
+    "title": "Database Sharding (Horizontal Partitioning)",
+    "pillar": "concurrency",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "2x PostgreSQL 15 Instances (Shard 1 :5432",
+      "Shard 2 :5433)",
+      "RoutingDataSource"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "database"
+    ],
+    "aliases": [
+      "09_Database Sharding & Horizontal Partitioning"
+    ],
+    "productionCompany": null,
+    "productionImpact": null
+  },
+  {
+    "num": "10",
+    "slug": "event-sourcing",
+    "shortTitle": "Event Sourcing",
+    "title": "Event Sourcing",
+    "pillar": "distributed",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "PostgreSQL 15 (Append-Only Event Store)",
+      "JPA"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "database"
+    ],
+    "aliases": [
+      "10_Event Sourcing Architecture"
+    ],
+    "productionCompany": "Prudential Indonesia",
+    "productionImpact": "Deterministic replayable financial withdrawal ledger with zero silent overwrites"
+  },
+  {
+    "num": "11",
+    "slug": "realtime-websockets",
+    "shortTitle": "WebSockets + Redis Pub/Sub",
+    "title": "Real-time WebSockets & Redis Pub/Sub",
+    "pillar": "realtime",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "Spring WebSocket (ChatWebSocketHandler)",
+      "Redis 7 Pub",
+      "Sub"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "redis"
+    ],
+    "aliases": [
+      "11_Real-Time WebSockets & Redis PubSub"
+    ],
+    "productionCompany": null,
+    "productionImpact": null
+  },
+  {
+    "num": "12",
+    "slug": "jwt-oauth2",
+    "shortTitle": "JWT & OAuth2 Auth Server",
+    "title": "JWT & OAuth2 (Centralized Auth)",
+    "pillar": "realtime",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "Spring Security 6",
+      "JJWT (HMAC-SHA256)",
+      "PostgreSQL 15"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "redis",
+      "database",
+      "microservices"
+    ],
+    "aliases": [
+      "12_JWT & Centralized OAuth2 Authentication"
+    ],
+    "productionCompany": "PT MSIG Life Indonesia",
+    "productionImpact": "Centralized OAuth2/JWT verification across Spring Cloud Eureka & Zuul services"
+  },
+  {
+    "num": "13",
+    "slug": "circuit-breaker",
+    "shortTitle": "Circuit Breaker",
+    "title": "Circuit Breaker Pattern (Resilience4j)",
+    "pillar": "resilience",
+    "hasChaosSim": true,
+    "stack": [
+      "Spring Boot 3",
+      "Resilience4j Circuit Breaker",
+      "Resilience4j Annotations"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "microservices"
+    ],
+    "aliases": [
+      "13_Circuit Breaker Pattern (Resilience4j)"
+    ],
+    "productionCompany": "PT XL Axiata",
+    "productionImpact": "Contained downstream telco partner timeouts without thread-pool exhaustion"
+  },
+  {
+    "num": "14",
+    "slug": "grpc-microservices",
+    "shortTitle": "gRPC & Protobuf Mesh",
+    "title": "gRPC, Protobuf & The Saga Pattern: Architecting for Scale",
+    "pillar": "distributed",
+    "hasChaosSim": false,
+    "stack": [
+      "microservices",
+      "java",
+      "spring-boot"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "microservices",
+      "java",
+      "spring-boot"
+    ],
+    "aliases": [
+      "14_gRPC Microservices & Protocol Buffers"
+    ],
+    "productionCompany": null,
+    "productionImpact": null
+  },
+  {
+    "num": "15",
+    "slug": "graphql-bff",
+    "shortTitle": "GraphQL BFF",
+    "title": "GraphQL & BFF (Backend for Frontend)",
+    "pillar": "realtime",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "Spring for GraphQL",
+      "GraphiQL Playground (:8080",
+      "graphiql)"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "database",
+      "microservices"
+    ],
+    "aliases": [
+      "15_GraphQL Backend-for-Frontend (BFF)"
+    ],
+    "productionCompany": null,
+    "productionImpact": null
+  },
+  {
+    "num": "16",
+    "slug": "distributed-lock",
+    "shortTitle": "Distributed Lock (Redlock)",
+    "title": "Distributed Locks (Redis)",
+    "pillar": "concurrency",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "Redis 7 (SETNX with TTL)",
+      "Spring @Scheduled"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "redis",
+      "microservices",
+      "message-broker"
+    ],
+    "aliases": [
+      "16_Distributed Locks & Redis Redlock"
+    ],
+    "productionCompany": null,
+    "productionImpact": null
+  },
+  {
+    "num": "17",
+    "slug": "geospatial-search",
+    "shortTitle": "Geospatial Search (Redis GEO)",
+    "title": "Geospatial Search (Gojek/Uber Architecture)",
+    "pillar": "realtime",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "Redis 7 GEO (GEOADD",
+      "GEORADIUS)",
+      "Spring Data Redis"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "redis",
+      "database"
+    ],
+    "aliases": [
+      "17_Geospatial Search (Redis GEO)"
+    ],
+    "productionCompany": null,
+    "productionImpact": null
+  },
+  {
+    "num": "18",
+    "slug": "outbox-pattern",
+    "shortTitle": "Transactional Outbox",
+    "title": "Transactional Outbox Pattern",
+    "pillar": "concurrency",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "PostgreSQL 15 (Orders + Outbox Table)",
+      "Kafka",
+      "Message Broker"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "microservices",
+      "message-broker",
+      "database"
+    ],
+    "aliases": [
+      "18_Transactional Outbox Pattern"
+    ],
+    "productionCompany": "Prudential Indonesia",
+    "productionImpact": "Eliminated dual-write drift between PostgreSQL ledger and Kafka event stream"
+  },
+  {
+    "num": "19",
+    "slug": "server-sent-events",
+    "shortTitle": "Server-Sent Events (SSE)",
+    "title": "Server-Sent Events (SSE)",
+    "pillar": "realtime",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "Spring Web MVC SseEmitter",
+      "HTTP",
+      "1.1 persistent streaming"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "realtime",
+      "streaming"
+    ],
+    "aliases": [
+      "19_Server-Sent Events (SSE)"
+    ],
+    "productionCompany": null,
+    "productionImpact": null
+  },
+  {
+    "num": "20",
+    "slug": "bloom-filters",
+    "shortTitle": "Bloom Filters",
+    "title": "Bloom Filters (Anti-Hacker Caching)",
+    "pillar": "resilience",
+    "hasChaosSim": false,
+    "stack": [
+      "Spring Boot 3",
+      "RedisBloom",
+      "Guava Bloom Filter",
+      "Spring Data Redis"
+    ],
+    "tags": [
+      "system-design",
+      "backend",
+      "redis",
+      "database",
+      "security"
+    ],
+    "aliases": [
+      "20_Bloom Filters (Anti-Cache Penetration)"
+    ],
+    "productionCompany": null,
+    "productionImpact": null
+  }
+]
