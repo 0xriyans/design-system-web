@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check, Copy, Flame, ShieldCheck, Terminal } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Check, Copy, ShieldCheck, Terminal } from 'lucide-react';
 import type { SystemLab } from '../../../lib/systems-types';
 
 interface TopologyFailureExplorerProps {
@@ -40,7 +40,7 @@ export function TopologyFailureExplorer({ lab }: TopologyFailureExplorerProps) {
                   : 'text-[var(--sys-ink-muted)] hover:text-[var(--sys-ink)]'
               }`}
             >
-              <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+              <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
               Failure Mode
             </button>
             <button

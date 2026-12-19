@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Database, Flame, Lock, Play, RotateCcw, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Database, Lock, Play, RotateCcw, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { TraceWaterfall, type RequestTrace } from './TraceWaterfall';
 
 type LockStrategy = 'naive' | 'optimistic' | 'pessimistic';
@@ -312,7 +312,7 @@ export function RaceConditionSim() {
               onClick={() => runBurst(8)}
               className="sys-badge-danger inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold cursor-pointer"
             >
-              <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+              <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
               Flash Sale Burst (8 Concurrent)
             </button>
             <button

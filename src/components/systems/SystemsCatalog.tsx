@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  Activity,
   ArrowUpRight,
   BookOpen,
   CheckCircle2,
   Code2,
-  Flame,
   Search,
 } from 'lucide-react';
 import {
@@ -136,7 +136,7 @@ export function SystemsCatalog({ labs, glossary }: SystemsCatalogProps) {
                 : 'border border-[var(--sys-border)] bg-[var(--sys-surface)] text-[var(--sys-ink-muted)] hover:text-[var(--sys-ink)]'
             }`}
           >
-            <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+            <Activity className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Interactive Chaos Sims ({labs.filter((l) => l.hasChaosSim).length})</span>
           </button>
         </div>
@@ -166,7 +166,7 @@ export function SystemsCatalog({ labs, glossary }: SystemsCatalogProps) {
                         </span>
                         {lab.hasChaosSim && (
                           <span className="sys-badge-ok inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold">
-                            <Flame className="h-2.5 w-2.5" aria-hidden="true" />
+                            <Activity className="h-2.5 w-2.5" aria-hidden="true" />
                             SIM
                           </span>
                         )}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Database, Flame, KeyRound, Play, RotateCcw, ShieldAlert, ShieldCheck, Zap } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Database, KeyRound, Play, RefreshCw, RotateCcw, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { TraceWaterfall, type RequestTrace } from './TraceWaterfall';
 
 type GuardMode = 'naive' | 'redis_setnx' | 'two_layer';
@@ -383,7 +383,7 @@ export function IdempotencySim() {
               onClick={fireDoubleClickBurst}
               className="sys-badge-danger inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold cursor-pointer"
             >
-              <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+              <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
               Double-Click Burst (3×)
             </button>
             <button
@@ -391,7 +391,7 @@ export function IdempotencySim() {
               onClick={fireDropAndRetry}
               className="sys-badge-warn inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold cursor-pointer"
             >
-              <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               Drop Response + Retry
             </button>
             <button

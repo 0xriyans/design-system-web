@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, BookOpen, Flame, Layers, Search, Terminal } from 'lucide-react';
+import { Activity, ArrowUpRight, BookOpen, Layers, Search, Terminal } from 'lucide-react';
 import systemsIndex from '../../data/systems-index.json';
 import type { GlossaryEntry, PillarId } from '../../lib/systems-types';
 
@@ -179,7 +179,7 @@ export function SystemsCommandPalette({ glossary = [] }: SystemsCommandPalettePr
   if (!isOpen) return null;
 
   const renderIcon = (kind: PaletteItem['icon']) => {
-    if (kind === 'sim') return <Flame className="h-4 w-4 text-[var(--sys-ok)]" aria-hidden="true" />;
+    if (kind === 'sim') return <Activity className="h-4 w-4 text-[var(--sys-ok)]" aria-hidden="true" />;
     if (kind === 'map') return <Layers className="h-4 w-4 text-[var(--sys-ink)]" aria-hidden="true" />;
     if (kind === 'glossary') return <BookOpen className="h-4 w-4 text-[var(--sys-info)]" aria-hidden="true" />;
     if (kind === 'external') return <ArrowUpRight className="h-4 w-4 text-[var(--sys-ink-muted)]" aria-hidden="true" />;

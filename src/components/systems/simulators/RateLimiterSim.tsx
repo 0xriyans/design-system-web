@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Flame, Gauge, Play, RotateCcw, ShieldAlert, ShieldCheck, Zap } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, FastForward, Gauge, Play, RotateCcw, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { TraceWaterfall, type RequestTrace } from './TraceWaterfall';
 
 export function RateLimiterSim() {
@@ -255,7 +255,7 @@ export function RateLimiterSim() {
               onClick={() => sendRequests(15, 'Spike Burst')}
               className="sys-badge-warn inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold cursor-pointer"
             >
-              <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+              <FastForward className="h-3.5 w-3.5" aria-hidden="true" />
               Burst (15 Req)
             </button>
             <button
@@ -263,7 +263,7 @@ export function RateLimiterSim() {
               onClick={() => sendRequests(35, 'DDoS Flood')}
               className="sys-badge-danger inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold cursor-pointer"
             >
-              <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+              <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
               DDoS Flood (35 Req)
             </button>
             <button

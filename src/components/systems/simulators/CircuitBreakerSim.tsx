@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Flame, Play, RefreshCw, RotateCcw, ShieldAlert, ShieldCheck, Zap } from 'lucide-react';
+import { Activity, AlertTriangle, CheckCircle2, Play, RefreshCw, RotateCcw, ShieldAlert, ShieldCheck } from 'lucide-react';
 import { TraceWaterfall, type RequestTrace } from './TraceWaterfall';
 
 type BreakerState = 'CLOSED' | 'OPEN' | 'HALF_OPEN';
@@ -243,7 +243,7 @@ export function CircuitBreakerSim() {
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--sys-warn)]">
-              <Zap className="h-3.5 w-3.5" aria-hidden="true" />
+              <Activity className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Interactive Chaos Simulator · Resilience4j Circuit Breaker</span>
             </div>
             <h2 className="mt-0.5 text-base sm:text-lg font-semibold text-[var(--sys-ink)]">
@@ -334,7 +334,7 @@ export function CircuitBreakerSim() {
               onClick={() => sendWave(6)}
               className="sys-badge-danger inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold cursor-pointer"
             >
-              <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+              <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
               Send 6-Req Wave
             </button>
             {breakerEnabled && fsmState === 'OPEN' && (

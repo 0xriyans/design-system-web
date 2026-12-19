@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, Flame, Layers, Sparkles } from 'lucide-react';
+import { Activity, ArrowUpRight, Layers, Terminal } from 'lucide-react';
 import { PILLAR_META, type PillarId, type SystemLab } from '../../lib/systems-types';
 
 interface UnicornArchitectureMapProps {
@@ -263,7 +263,7 @@ export function UnicornArchitectureMap({ labs }: UnicornArchitectureMapProps) {
                 </span>
                 {activeLab.hasChaosSim && (
                   <span className="sys-badge-ok inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-[10px] font-bold">
-                    <Flame className="h-3 w-3" aria-hidden="true" />
+                    <Activity className="h-3 w-3" aria-hidden="true" />
                     CHAOS SIM
                   </span>
                 )}
@@ -319,7 +319,7 @@ export function UnicornArchitectureMap({ labs }: UnicornArchitectureMapProps) {
                 href={`/${activeLab.slug}`}
                 className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[var(--sys-ink)] px-4 text-xs font-semibold tracking-wide text-[var(--sys-bg)] transition-opacity hover:opacity-90"
               >
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
                   {activeLab.hasChaosSim
                     ? `Launch Chaos Lab ${activeLab.num}`

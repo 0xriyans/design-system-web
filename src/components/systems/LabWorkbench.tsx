@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Activity,
   ArrowUpRight,
   BookOpen,
   Check,
   CheckCircle2,
   Code2,
+  Compass,
   Copy,
   FileCode2,
-  Flame,
-  Lightbulb,
   ShieldAlert,
   Terminal,
 } from 'lucide-react';
@@ -93,7 +93,7 @@ export function LabWorkbench({ lab, highlightedFiles, glossary }: LabWorkbenchPr
                 : 'text-[var(--sys-ink-muted)] hover:text-[var(--sys-ink)]'
             }`}
           >
-            <Flame className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <Activity className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span className="sm:hidden">{lab.hasChaosSim ? 'Chaos Sim' : 'Explorer'}</span>
             <span className="hidden sm:inline">
               {lab.hasChaosSim ? 'Chaos Simulator' : 'Failure Explorer'}
@@ -171,7 +171,7 @@ export function LabWorkbench({ lab, highlightedFiles, glossary }: LabWorkbenchPr
           {lab.analogy && (
             <div className="rounded-2xl border border-[var(--sys-warn-border)] bg-[var(--sys-warn-dim)] p-5">
               <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--sys-warn)]">
-                <Lightbulb className="h-4 w-4" aria-hidden="true" />
+                <Compass className="h-4 w-4" aria-hidden="true" />
                 <span>Mental Model (ELI5 Analogy)</span>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-[var(--sys-ink)]">{lab.analogy}</p>
