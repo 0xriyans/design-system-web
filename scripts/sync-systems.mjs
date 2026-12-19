@@ -19,13 +19,6 @@ const LAB_CATALOG = [
     shortTitle: 'Race Condition & Locking',
     mapNode: { x: 640, y: 292, layer: 'Core Domain & Locks', tag: 'SELECT FOR UPDATE' },
     hasChaosSim: true,
-    productionProof: {
-      company: 'PT Asuransi Kredit Indonesia (Askrindo)',
-      project: 'Portal Bisnis Askrindo',
-      impact: 'Zero double-booking & payment race conditions across 6 general insurance lines',
-      detail:
-        'Combined Redis distributed mutex (SET lock:pay:{order_id} NX EX 30) with PostgreSQL pessimistic row locking (SELECT ... FOR UPDATE) to serialize concurrent Midtrans callbacks safely.',
-    },
     topologyNodes: ['Flash Buyers (10x)', 'Spring Boot API', 'Pessimistic Row Lock', 'PostgreSQL Stock'],
   },
   {
@@ -56,13 +49,6 @@ const LAB_CATALOG = [
     shortTitle: 'Idempotency Keys',
     mapNode: { x: 640, y: 214, layer: 'Core Domain & Locks', tag: 'Redis SETNX' },
     hasChaosSim: true,
-    productionProof: {
-      company: 'PT Asuransi Kredit Indonesia (Askrindo)',
-      project: 'Portal Bisnis Askrindo — Midtrans Webhooks',
-      impact: 'Idempotent HTTP 200 reconciliation with zero duplicate ledger debits',
-      detail:
-        'Guarded Midtrans settlement notifications using Redis atomic SETNX lock plus state-transition idempotency checks so network retries and duplicate webhooks never double-charge or double-issue policies.',
-    },
     topologyNodes: ['Client (Retry Burst)', 'Payment API', 'Redis SETNX Store', 'PostgreSQL Ledger'],
   },
   {
@@ -83,13 +69,6 @@ const LAB_CATALOG = [
     shortTitle: 'Async Workers & RabbitMQ',
     mapNode: { x: 455, y: 378, layer: 'Event Mesh & Data', tag: 'RabbitMQ Broker' },
     hasChaosSim: false,
-    productionProof: {
-      company: 'Prudential Indonesia',
-      project: 'Pruhub Real-Time Withdrawals',
-      impact: '2 business days -> real-time execution with zero-loss Kafka manual offset commit',
-      detail:
-        'Decoupled heavy policy settlement & notification workflows from synchronous HTTP paths using zero-loss message broker commits and resilient background workers.',
-    },
     topologyNodes: ['API Producer (202)', 'RabbitMQ Exchange', 'Worker Pool', 'Retry / DLQ'],
   },
   {
@@ -100,13 +79,6 @@ const LAB_CATALOG = [
     shortTitle: 'Rate Limiter (Token Bucket)',
     mapNode: { x: 80, y: 118, layer: 'Edge & Traffic', tag: 'Bucket4j / 429' },
     hasChaosSim: true,
-    productionProof: {
-      company: 'PT XL Axiata',
-      project: 'High-Throughput Telecom APIs',
-      impact: 'Protected core subscriber APIs under burst loads profiled with k6',
-      detail:
-        'Enforced burst-tolerant traffic shaping and exponential backoff retry policies on subscriber quota & package APIs serving millions of mobile users.',
-    },
     topologyNodes: ['Traffic Burst / Bots', 'API Gateway', 'Token Bucket Store', 'Protected Origin'],
   },
   {
@@ -117,13 +89,6 @@ const LAB_CATALOG = [
     shortTitle: 'Caching & Stampede Guard',
     mapNode: { x: 455, y: 118, layer: 'Edge & Traffic', tag: 'Cache-Aside + Mutex' },
     hasChaosSim: false,
-    productionProof: {
-      company: 'PT XL Axiata',
-      project: 'Info Quota Live Stream Caching',
-      impact: 'Prevented hot-key DB exhaustion during peak quota check bursts',
-      detail:
-        'Applied cache-aside with per-key mutex recomputation so expired popular keys trigger a single origin fetch instead of a 1,000-query database stampede.',
-    },
     topologyNodes: ['Concurrent Readers', 'Cache-Aside Layer', 'Redis Singleflight Lock', 'PostgreSQL Origin'],
   },
   {
@@ -144,13 +109,6 @@ const LAB_CATALOG = [
     shortTitle: 'Event Sourcing',
     mapNode: { x: 640, y: 378, layer: 'Event Mesh & Data', tag: 'Immutable Event Log' },
     hasChaosSim: false,
-    productionProof: {
-      company: 'Prudential Indonesia',
-      project: 'Pruhub ACID Audit Ledger',
-      impact: 'Deterministic replayable financial withdrawal ledger with zero silent overwrites',
-      detail:
-        'Persisted every state mutation as an append-only ledger entry enabling full regulatory audit trails and exact point-in-time balance reconstruction.',
-    },
     topologyNodes: ['Domain Command', 'Append-Only Event Store', 'Event Replay Engine', 'Materialized State'],
   },
   {
@@ -171,13 +129,6 @@ const LAB_CATALOG = [
     shortTitle: 'JWT & OAuth2 Auth Server',
     mapNode: { x: 250, y: 214, layer: 'API & Auth', tag: 'Stateless RSA JWT' },
     hasChaosSim: false,
-    productionProof: {
-      company: 'PT MSIG Life Indonesia',
-      project: 'Fortify & Andromeda Gateway Auth',
-      impact: 'Centralized OAuth2/JWT verification across Spring Cloud Eureka & Zuul services',
-      detail:
-        'Issued short-lived asymmetric JWT tokens validated locally at the edge gateway without hammering an auth database on every microservice hop.',
-    },
     topologyNodes: ['Client Login', 'Central Auth Server', 'Signed JWT Claims', 'Resource Microservices'],
   },
   {
@@ -188,13 +139,6 @@ const LAB_CATALOG = [
     shortTitle: 'Circuit Breaker',
     mapNode: { x: 825, y: 214, layer: 'Core Domain & Locks', tag: 'Resilience4j FSM' },
     hasChaosSim: true,
-    productionProof: {
-      company: 'PT XL Axiata',
-      project: 'Microservices Modernization (SOAR -> Spring Cloud)',
-      impact: 'Contained downstream telco partner timeouts without thread-pool exhaustion',
-      detail:
-        'Wrapped brittle legacy partner integrations in fail-fast circuit breakers with controlled half-open recovery probes and graceful fallback responses.',
-    },
     topologyNodes: ['Checkout Service', 'Resilience4j Breaker', 'Fallback Handler', 'Slow 3rd-Party API'],
   },
   {
@@ -245,13 +189,6 @@ const LAB_CATALOG = [
     shortTitle: 'Transactional Outbox',
     mapNode: { x: 80, y: 292, layer: 'Core Domain & Locks', tag: 'Atomic DB + Kafka' },
     hasChaosSim: false,
-    productionProof: {
-      company: 'Prudential Indonesia',
-      project: 'Pruhub Zero-Loss Event Dispatch',
-      impact: 'Eliminated dual-write drift between PostgreSQL ledger and Kafka event stream',
-      detail:
-        'Persisted domain state and outbound event records inside one ACID transaction before relay publication, preventing lost events on broker hiccups.',
-    },
     topologyNodes: ['Single ACID TX', 'Domain + Outbox Table', 'Outbox Relay Poller', 'Kafka Topic'],
   },
   {
@@ -673,8 +610,6 @@ function main() {
     stack: l.stack.slice(0, 4),
     tags: l.tags,
     aliases: l.aliases,
-    productionCompany: l.productionProof?.company ?? null,
-    productionImpact: l.productionProof?.impact ?? null,
   }));
   fs.writeFileSync(INDEX_FILE, JSON.stringify(slimIndex, null, 2), 'utf8');
 

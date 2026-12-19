@@ -9,12 +9,11 @@ import { getSystemsDataset } from '../lib/systems';
 
 const dataset = getSystemsDataset();
 const totalSourceFiles = dataset.labs.reduce((sum, l) => sum + l.sourceFiles.length, 0);
-const prodProofCount = dataset.labs.filter((l) => Boolean(l.productionProof)).length;
 ---
 
 <Layout
   title="Backend Systems & Chaos Lab — Riyan Sugiarto"
-  description="Interactive Backend System Design Workbench: 20 runnable Java 21, Spring Boot, Redis, PostgreSQL, and Kafka labs with live chaos simulators, trace waterfalls, and real production proofs."
+  description="Interactive Backend System Design Workbench: 20 runnable Java 21, Spring Boot, Redis, PostgreSQL, and Kafka labs with live chaos simulators, trace waterfalls, and real source code."
   canonicalPath="/"
 >
   <SystemsTopBar client:load />
@@ -90,13 +89,13 @@ const prodProofCount = dataset.labs.filter((l) => Boolean(l.productionProof)).le
 
         <div class="rounded-xl border border-[var(--sys-border)] bg-[var(--sys-surface)] p-3.5">
           <div class="font-mono text-[10px] uppercase tracking-wider text-[var(--sys-ink-subtle)]">
-            Production Proofs
+            Glossary Terms
           </div>
           <div class="mt-1 font-mono text-2xl font-bold text-[var(--sys-warn)] tabular-nums">
-            {prodProofCount}
+            {dataset.glossary.length}
           </div>
           <div class="mt-0.5 text-[11px] text-[var(--sys-ink-muted)]">
-            Askrindo · Prudential · XL
+            Auto-injected inline tooltips
           </div>
         </div>
       </div>

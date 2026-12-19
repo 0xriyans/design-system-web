@@ -279,7 +279,7 @@ export function IdempotencySim() {
         passed: false,
         title: 'INCIDENT FAILED — Redis Eviction / Short TTL Breach',
         detail:
-          'Midtrans retries delayed webhooks up to 24h, and Redis restarts wipe volatile keys. Without a 24h TTL + Postgres UNIQUE constraint, late retries debit twice.',
+          'Payment gateways retry delayed webhooks up to 24h, and Redis restarts wipe volatile keys. Without a 24h TTL + Postgres UNIQUE constraint, late retries debit twice.',
       });
     } else if (chalStore !== 'redis_pg') {
       setChalResult({
@@ -293,21 +293,21 @@ export function IdempotencySim() {
         passed: false,
         title: 'PARTIAL FAILURE — TTL Too Short for Payment Gateway Retries',
         detail:
-          'Payment gateways (Midtrans/Stripe) retry webhooks over hours. Keep idempotency records for at least 24 hours.',
+          'Payment gateways retry webhooks over hours. Keep idempotency records for at least 24 hours.',
       });
     } else if (chalReplay !== 'cached_200') {
       setChalResult({
         passed: false,
         title: 'RETRY STORM — Webhook Returning 500 Triggers Infinite Retries',
         detail:
-          'Returning 500 on duplicate webhooks makes Midtrans keep retrying for 24h. Always return idempotent HTTP 200 with the cached settlement response.',
+          'Returning 500 on duplicate webhooks makes the payment gateway keep retrying for 24h. Always return idempotent HTTP 200 with the cached settlement response.',
       });
     } else {
       setChalResult({
         passed: true,
         title: 'SURVIVED — Zero Double Charges Under 3x Flash Sale + Redis Failover',
         detail:
-          'Two-layer guard (Redis SETNX fast-path + PostgreSQL UNIQUE durable safety net), 24h TTL, and idempotent HTTP 200 replay match production fintech best practice (used in Portal Bisnis Askrindo).',
+          'Two-layer guard (Redis SETNX fast-path + PostgreSQL UNIQUE durable safety net), 24h TTL, and idempotent HTTP 200 replay match production fintech best practice.',
       });
     }
   };
@@ -332,7 +332,7 @@ export function IdempotencySim() {
               [
                 { id: 'naive', label: 'Naive POST (OFF)' },
                 { id: 'redis_setnx', label: 'Redis SETNX' },
-                { id: 'two_layer', label: 'Two-Layer (Askrindo)' },
+                { id: 'two_layer', label: 'Two-Layer Guard' },
               ] as const
             ).map((opt) => (
               <button
@@ -528,7 +528,7 @@ export function IdempotencySim() {
             Architecture Incident Challenge
           </span>
           <h3 className="mt-0.5 text-sm sm:text-base font-semibold text-[var(--sys-ink)]">
-            Flash sale 3× load + Midtrans delivers duplicate webhook 40ms apart while Redis restarts. Pick the resilient config:
+            Flash sale 3× load + payment gateway delivers duplicate webhook 40ms apart while Redis restarts. Pick the resilient config:
           </h3>
         </div>
 

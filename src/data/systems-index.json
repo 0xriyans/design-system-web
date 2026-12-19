@@ -19,9 +19,7 @@
     ],
     "aliases": [
       "01_Race Condition & Database Locking"
-    ],
-    "productionCompany": "PT Asuransi Kredit Indonesia (Askrindo)",
-    "productionImpact": "Zero double-booking & payment race conditions across 6 general insurance lines"
+    ]
   },
   {
     "num": "02",
@@ -44,9 +42,7 @@
     ],
     "aliases": [
       "02_Virtual Waiting Room (Edge Queueing)"
-    ],
-    "productionCompany": null,
-    "productionImpact": null
+    ]
   },
   {
     "num": "03",
@@ -70,9 +66,7 @@
     "aliases": [
       "03-saga-pattern",
       "03_Saga Pattern (Distributed Transactions)"
-    ],
-    "productionCompany": null,
-    "productionImpact": null
+    ]
   },
   {
     "num": "04",
@@ -92,9 +86,7 @@
     ],
     "aliases": [
       "Idempotency"
-    ],
-    "productionCompany": "PT Asuransi Kredit Indonesia (Askrindo)",
-    "productionImpact": "Idempotent HTTP 200 reconciliation with zero duplicate ledger debits"
+    ]
   },
   {
     "num": "05",
@@ -118,9 +110,7 @@
     ],
     "aliases": [
       "05_CQRS Pattern (Command Query Responsibility Segregation)"
-    ],
-    "productionCompany": null,
-    "productionImpact": null
+    ]
   },
   {
     "num": "06",
@@ -142,9 +132,7 @@
     ],
     "aliases": [
       "06_Async Workers & Message Brokers (RabbitMQ)"
-    ],
-    "productionCompany": "Prudential Indonesia",
-    "productionImpact": "2 business days -> real-time execution with zero-loss Kafka manual offset commit"
+    ]
   },
   {
     "num": "07",
@@ -169,9 +157,7 @@
     "aliases": [
       "07-rate-limiter",
       "07_Rate Limiter (Token Bucket)"
-    ],
-    "productionCompany": "PT XL Axiata",
-    "productionImpact": "Protected core subscriber APIs under burst loads profiled with k6"
+    ]
   },
   {
     "num": "08",
@@ -194,9 +180,7 @@
     ],
     "aliases": [
       "08_Caching Strategies & Stampede Protection"
-    ],
-    "productionCompany": "PT XL Axiata",
-    "productionImpact": "Prevented hot-key DB exhaustion during peak quota check bursts"
+    ]
   },
   {
     "num": "09",
@@ -218,9 +202,7 @@
     ],
     "aliases": [
       "09_Database Sharding & Horizontal Partitioning"
-    ],
-    "productionCompany": null,
-    "productionImpact": null
+    ]
   },
   {
     "num": "10",
@@ -241,9 +223,7 @@
     ],
     "aliases": [
       "10_Event Sourcing Architecture"
-    ],
-    "productionCompany": "Prudential Indonesia",
-    "productionImpact": "Deterministic replayable financial withdrawal ledger with zero silent overwrites"
+    ]
   },
   {
     "num": "11",
@@ -265,9 +245,7 @@
     ],
     "aliases": [
       "11_Real-Time WebSockets & Redis PubSub"
-    ],
-    "productionCompany": null,
-    "productionImpact": null
+    ]
   },
   {
     "num": "12",
@@ -291,9 +269,7 @@
     ],
     "aliases": [
       "12_JWT & Centralized OAuth2 Authentication"
-    ],
-    "productionCompany": "PT MSIG Life Indonesia",
-    "productionImpact": "Centralized OAuth2/JWT verification across Spring Cloud Eureka & Zuul services"
+    ]
   },
   {
     "num": "13",
@@ -314,9 +290,7 @@
     ],
     "aliases": [
       "13_Circuit Breaker Pattern (Resilience4j)"
-    ],
-    "productionCompany": "PT XL Axiata",
-    "productionImpact": "Contained downstream telco partner timeouts without thread-pool exhaustion"
+    ]
   },
   {
     "num": "14",
@@ -339,9 +313,7 @@
     ],
     "aliases": [
       "14_gRPC Microservices & Protocol Buffers"
-    ],
-    "productionCompany": null,
-    "productionImpact": null
+    ]
   },
   {
     "num": "15",
@@ -364,9 +336,7 @@
     ],
     "aliases": [
       "15_GraphQL Backend-for-Frontend (BFF)"
-    ],
-    "productionCompany": null,
-    "productionImpact": null
+    ]
   },
   {
     "num": "16",
@@ -389,9 +359,7 @@
     ],
     "aliases": [
       "16_Distributed Locks & Redis Redlock"
-    ],
-    "productionCompany": null,
-    "productionImpact": null
+    ]
   },
   {
     "num": "17",
@@ -414,9 +382,7 @@
     ],
     "aliases": [
       "17_Geospatial Search (Redis GEO)"
-    ],
-    "productionCompany": null,
-    "productionImpact": null
+    ]
   },
   {
     "num": "18",
@@ -440,9 +406,7 @@
     ],
     "aliases": [
       "18_Transactional Outbox Pattern"
-    ],
-    "productionCompany": "Prudential Indonesia",
-    "productionImpact": "Eliminated dual-write drift between PostgreSQL ledger and Kafka event stream"
+    ]
   },
   {
     "num": "19",
@@ -465,9 +429,7 @@
     ],
     "aliases": [
       "19_Server-Sent Events (SSE)"
-    ],
-    "productionCompany": null,
-    "productionImpact": null
+    ]
   },
   {
     "num": "20",
@@ -491,8 +453,6 @@
     ],
     "aliases": [
       "20_Bloom Filters (Anti-Cache Penetration)"
-    ],
-    "productionCompany": null,
-    "productionImpact": null
+    ]
   }
 ]

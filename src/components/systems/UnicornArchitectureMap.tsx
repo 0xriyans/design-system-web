@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, Flame, Layers, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Flame, Layers, Sparkles } from 'lucide-react';
 import { PILLAR_META, type PillarId, type SystemLab } from '../../lib/systems-types';
 
 interface UnicornArchitectureMapProps {
@@ -297,19 +297,6 @@ export function UnicornArchitectureMap({ labs }: UnicornArchitectureMapProps) {
                       {activeLab.productionFix}
                     </p>
                   </div>
-                </div>
-              )}
-
-              {/* Production Proof Tag if present */}
-              {activeLab.productionProof && (
-                <div className="rounded-xl border border-[var(--sys-ok-border)] bg-[var(--sys-ok-dim)] p-3">
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase text-[var(--sys-ok)]">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    Production Proof · {activeLab.productionProof.company.split('(')[0].trim()}
-                  </div>
-                  <p className="mt-1 text-[11px] leading-relaxed text-[var(--sys-ink)]">
-                    {activeLab.productionProof.impact}
-                  </p>
                 </div>
               )}
 

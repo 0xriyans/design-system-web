@@ -10,7 +10,6 @@ import {
   Flame,
   Lightbulb,
   ShieldAlert,
-  ShieldCheck,
   Terminal,
 } from 'lucide-react';
 import type { HighlightedSourceFile } from '../../lib/systems';
@@ -76,26 +75,6 @@ export function LabWorkbench({ lab, highlightedFiles, glossary }: LabWorkbenchPr
 
   return (
     <div className="space-y-6">
-      {/* Real Enterprise Production Proof Banner (if linked) */}
-      {lab.productionProof && (
-        <div className="rounded-2xl border border-[var(--sys-ok-border)] bg-[var(--sys-ok-dim)] p-4 sm:p-5">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--sys-ok)]">
-              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>
-                Production Proof · {lab.productionProof.company} ({lab.productionProof.project})
-              </span>
-            </div>
-            <span className="font-mono text-[10px] font-semibold text-[var(--sys-ok)]">
-              {lab.productionProof.impact}
-            </span>
-          </div>
-          <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--sys-ink)]">
-            {lab.productionProof.detail}
-          </p>
-        </div>
-      )}
-
       {/* 3-Mode Workbench Tab Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--sys-border)] pb-3">
         <div

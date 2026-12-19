@@ -17,13 +17,6 @@ export interface LabSourceFile {
   githubUrl: string;
 }
 
-export interface ProductionProof {
-  company: string;
-  project: string;
-  impact: string;
-  detail: string;
-}
-
 export interface SystemLab {
   num: string;
   slug: string;
@@ -38,7 +31,6 @@ export interface SystemLab {
     tag: string;
   };
   hasChaosSim: boolean;
-  productionProof?: ProductionProof;
   topologyNodes: string[];
   tags: string[];
   aliases: string[];

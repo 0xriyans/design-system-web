@@ -6,7 +6,6 @@ import {
   Code2,
   Flame,
   Search,
-  ShieldCheck,
 } from 'lucide-react';
 import {
   PILLAR_META,
@@ -169,15 +168,6 @@ export function SystemsCatalog({ labs, glossary }: SystemsCatalogProps) {
                           <span className="sys-badge-ok inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold">
                             <Flame className="h-2.5 w-2.5" aria-hidden="true" />
                             SIM
-                          </span>
-                        )}
-                        {lab.productionProof && (
-                          <span
-                            className="sys-badge-info inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold"
-                            title={`Production Proof: ${lab.productionProof.company}`}
-                          >
-                            <ShieldCheck className="h-2.5 w-2.5" aria-hidden="true" />
-                            PROOF
                           </span>
                         )}
                       </div>

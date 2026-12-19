@@ -13,7 +13,6 @@ interface SlimLab {
   stack: string[];
   tags: string[];
   aliases: string[];
-  productionCompany: string | null;
 }
 
 interface SystemsCommandPaletteProps {
@@ -64,7 +63,7 @@ export function SystemsCommandPalette({ glossary = [] }: SystemsCommandPalettePr
       ...LABS.map((lab) => ({
         id: `lab-${lab.slug}`,
         title: `Lab ${lab.num}: ${lab.shortTitle}`,
-        subtitle: `${lab.stack.slice(0, 3).join(' · ')}${lab.productionCompany ? ` · Prod: ${lab.productionCompany}` : ''}`,
+        subtitle: lab.stack.slice(0, 4).join(' · '),
         badge: lab.hasChaosSim ? 'LIVE SIM' : `LAB ${lab.num}`,
         badgeVariant: lab.hasChaosSim ? ('ok' as const) : ('neutral' as const),
         keywords: [

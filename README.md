@@ -10,7 +10,7 @@ Interactive Backend System Design Workbench powered by all 20 runnable engineeri
   - `04` **Idempotency Keys** (`/idempotency`) — Double-click webhook bursts with live Redis SETNX & PostgreSQL `ledger_charges` inspectors + OpenTelemetry trace waterfall.
   - `07` **Rate Limiter** (`/rate-limiter`) — Live Token Bucket refill engine, CPU saturation meter, and `429 Retry-After` enforcement.
   - `13` **Circuit Breaker** (`/circuit-breaker`) — Resilience4j 3-state FSM (`CLOSED` → `OPEN` → `HALF_OPEN`), kill switch, and fail-fast fallback monitoring.
-- **3-Mode Engineering Workbench**: Chaos Simulator / Failure Explorer · Architecture Brief (auto-injected inline Glossary Tooltips + Real Production Proofs) · Build-Time Shiki Source Code Explorer (100 real Java 21, Spring Boot, Node.js, Protobuf, GraphQL, Docker & k6 files).
+- **3-Mode Engineering Workbench**: Chaos Simulator / Failure Explorer · Architecture Brief (auto-injected inline Glossary Tooltips, Pros/Cons & ELI5 analogies) · Build-Time Shiki Source Code Explorer (100 real Java 21, Spring Boot, Node.js, Protobuf, GraphQL, Docker & k6 files).
 
 ## Commands
 
